@@ -20,7 +20,7 @@ const translations = {
     },
     hero: {
       eyebrow: 'Desarrollador Full Stack • Soluciones de software para empresas',
-      title: 'Digitalizo y automatizo los procesos de tu empresa con software diseñado para tus necesidades.',
+      title: 'Problemas empresariales, resueltos en código.',
       lead: 'Soy Daniel Rivas, ingeniero en TIC y desarrollador Full Stack. Desarrollo sistemas empresariales, aplicaciones web, plataformas administrativas, integraciones y automatizaciones con inteligencia artificial, y acompaño a cada empresa desde el análisis de sus necesidades hasta la implementación, el alojamiento y el mantenimiento.',
       quoteHref: 'https://wa.me/593960935198?text=Hola%20Daniel%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20para%20un%20proyecto%20de%20software.',
       quote: 'Solicitar una cotización',
@@ -444,7 +444,7 @@ const translations = {
     },
     hero: {
       eyebrow: 'Full Stack Developer • Software solutions for businesses',
-      title: 'I digitize and automate your company’s processes with software designed around your needs.',
+      title: 'Business problems, solved in code.',
       lead: 'I’m Daniel Rivas, an ICT engineer and Full Stack developer. I build business systems, web applications, admin platforms, integrations, and AI-powered automations, and I support each company from analyzing its needs through implementation, hosting, and maintenance.',
       quoteHref: 'https://wa.me/593960935198?text=Hi%20Daniel%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20a%20software%20project.',
       quote: 'Request a quote',
