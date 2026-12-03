@@ -854,7 +854,7 @@ const languageSwitcher = document.querySelector('.language-switcher');
 const metaDescription = document.querySelector('meta[name="description"]');
 const siteHeader = document.querySelector('.site-header');
 const navToggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelectorAll('.nav-links a');
+const navLinks = document.querySelectorAll('.nav-links a, main a[href^="#"]');
 
 const getStoredLanguage = () => {
   const storedLanguage = localStorage.getItem('portfolio-language');
@@ -932,12 +932,13 @@ const updateNavigationMenu = (isOpen) => {
 
 const scrollToSection = (target) => {
   const headerHeight = siteHeader?.getBoundingClientRect().height || 0;
-  const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 18;
+  const targetTop = Math.max(target.getBoundingClientRect().top + window.scrollY - headerHeight - 18, 0);
+  const distance = Math.abs(targetTop - window.scrollY);
+  const isCompact = window.matchMedia('(max-width: 900px)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const useSmooth = !isCompact && !prefersReducedMotion && distance < 3500;
 
-  window.scrollTo({
-    top: Math.max(targetTop, 0),
-    behavior: 'smooth',
-  });
+  window.scrollTo({ top: targetTop, behavior: useSmooth ? 'smooth' : 'instant' });
 };
 
 languageButtons.forEach((button) => {
@@ -965,14 +966,19 @@ navLinks.forEach((link) => {
     }
 
     event.preventDefault();
+
+    // Close the menu instantly so the sticky header has its final height
+    // before the target position is measured.
+    siteHeader?.classList.add('is-navigating');
     updateNavigationMenu(false);
+    void siteHeader?.offsetHeight;
 
-    const delay = window.matchMedia('(max-width: 900px)').matches ? 260 : 0;
+    history.pushState(null, '', targetId);
+    scrollToSection(target);
 
-    window.setTimeout(() => {
-      history.pushState(null, '', targetId);
-      scrollToSection(target);
-    }, delay);
+    window.requestAnimationFrame(() => {
+      siteHeader?.classList.remove('is-navigating');
+    });
   });
 });
 
@@ -1042,7 +1048,7 @@ reveals.forEach((el) => observer.observe(el));
 
 // Scroll-spy: resalta en el menú la sección visible actualmente
 const spyLinks = Array.from(navLinks).filter((link) =>
-  link.getAttribute('href')?.startsWith('#')
+  link.closest('.nav-links') && link.getAttribute('href')?.startsWith('#')
 );
 
 const spyTargets = spyLinks

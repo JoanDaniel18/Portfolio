@@ -3162,3 +3162,8 @@ a.meta-value:hover {
     border-bottom: 1px solid var(--line);
   }
 }
+
+.site-header.is-navigating .nav-actions,
+.site-header.is-navigating .nav-actions * {
+  transition: none !important;
+}
