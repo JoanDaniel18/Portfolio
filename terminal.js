@@ -16,13 +16,37 @@
       });
 
       const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+      let skipped = false;
+
+      // Switching language mid-animation: main.js already wrote the
+      // translated commands, so just reveal everything as it is.
+      const finish = () => {
+        if (skipped || terminal.classList.contains("is-done")) {
+          return;
+        }
+        skipped = true;
+        commands.forEach((command) => command.classList.remove("is-active"));
+        outputs.forEach((output) => output.classList.add("is-shown"));
+        terminal.classList.remove("is-typing");
+        terminal.classList.add("is-done");
+      };
+
+      document.querySelectorAll(".language-option").forEach((button) => {
+        button.addEventListener("click", finish);
+      });
 
       const run = async () => {
         await wait(350);
         for (let index = 0; index < commands.length; index += 1) {
+          if (skipped) {
+            return;
+          }
           const command = commands[index];
           command.classList.add("is-active");
           for (const char of texts[index]) {
+            if (skipped) {
+              return;
+            }
             command.textContent += char;
             await wait(32 + Math.random() * 38);
           }
@@ -33,8 +57,10 @@
           }
           await wait(260);
         }
-        terminal.classList.remove("is-typing");
-        terminal.classList.add("is-done");
+        if (!skipped) {
+          terminal.classList.remove("is-typing");
+          terminal.classList.add("is-done");
+        }
       };
 
       run();
@@ -220,6 +246,9 @@
   };
 
   window.addEventListener("pointermove", (event) => {
+    if (!running) {
+      return;
+    }
     const bounds = host.getBoundingClientRect();
     const relativeX = (event.clientX - (bounds.left + bounds.width / 2)) / window.innerWidth;
     const relativeY = (event.clientY - (bounds.top + bounds.height / 2)) / window.innerHeight;
@@ -227,9 +256,19 @@
     targetX = -0.25 + Math.max(-1, Math.min(1, relativeY)) * 0.6;
   }, { passive: true });
 
+  // Mobile browsers fire resize when the address bar shows or hides;
+  // only rebuild the canvas when the sphere's own size really changes.
+  let resizeFrame = 0;
   window.addEventListener("resize", () => {
-    resize();
-    draw();
+    window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(() => {
+      const bounds = host.getBoundingClientRect();
+      if (Math.abs(bounds.width - width) < 1 && Math.abs(bounds.height - height) < 1) {
+        return;
+      }
+      resize();
+      draw();
+    });
   });
 
   document.addEventListener("visibilitychange", () => {

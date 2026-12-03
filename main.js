@@ -1,5 +1,35 @@
 const translations = {
   es: {
+    terminal: {
+      cmdMission: 'cat mision.txt',
+      cmdProfile: 'cat perfil.md',
+      cmdContact: './contactar.sh',
+      pathSolutions: '~/soluciones',
+      pathProjects: '~/proyectos',
+      pathExperience: '~/experiencia',
+      pathPricing: '~/precios',
+      pathProcess: '~/proceso',
+      pathResearch: '~/investigacion',
+      pathCertifications: '~/certificaciones',
+      pathContact: '~/contacto',
+      fileProfile: '~/perfil.json',
+      fileServices: 'servicios.ts',
+      fileSalesQr: 'ventas-qr.md',
+      fileRates: 'tarifas.csv',
+      filePlanBasic: 'plan-esencial.yml',
+      filePlanPro: 'plan-profesional.yml',
+      filePlanBusiness: 'plan-empresarial.yml',
+      fileContact: 'contactar.sh',
+      fileProject1: 'proyecto-01.md',
+      fileProject2: 'proyecto-02.md',
+      fileProject3: 'proyecto-03.md',
+      fileProject4: 'proyecto-04.md',
+      fileExperience1: 'experiencia-01.log',
+      fileExperience2: 'experiencia-02.log',
+      fileExperience3: 'experiencia-03.log',
+      fileExperience4: 'experiencia-04.log',
+      fileExperience5: 'experiencia-05.log',
+    },
     meta: {
       title: 'Daniel Rivas | Desarrollador Full Stack y software para empresas',
       description: 'Daniel Rivas, desarrollador Full Stack en Ecuador. Digitalizo y automatizo procesos empresariales con sistemas a medida, ERP, aplicaciones web, integraciones e inteligencia artificial.',
@@ -424,6 +454,36 @@ const translations = {
     },
   },
   en: {
+    terminal: {
+      cmdMission: 'cat mission.txt',
+      cmdProfile: 'cat profile.md',
+      cmdContact: './contact.sh',
+      pathSolutions: '~/solutions',
+      pathProjects: '~/projects',
+      pathExperience: '~/experience',
+      pathPricing: '~/pricing',
+      pathProcess: '~/process',
+      pathResearch: '~/research',
+      pathCertifications: '~/certifications',
+      pathContact: '~/contact',
+      fileProfile: '~/profile.json',
+      fileServices: 'services.ts',
+      fileSalesQr: 'qr-attendance.md',
+      fileRates: 'rates.csv',
+      filePlanBasic: 'plan-essential.yml',
+      filePlanPro: 'plan-professional.yml',
+      filePlanBusiness: 'plan-business.yml',
+      fileContact: 'contact.sh',
+      fileProject1: 'project-01.md',
+      fileProject2: 'project-02.md',
+      fileProject3: 'project-03.md',
+      fileProject4: 'project-04.md',
+      fileExperience1: 'experience-01.log',
+      fileExperience2: 'experience-02.log',
+      fileExperience3: 'experience-03.log',
+      fileExperience4: 'experience-04.log',
+      fileExperience5: 'experience-05.log',
+    },
     meta: {
       title: 'Daniel Rivas | Full Stack Developer & Business Software',
       description: 'Daniel Rivas, Full Stack developer based in Ecuador. I digitize and automate business processes with custom systems, ERPs, web applications, integrations, and artificial intelligence.',
@@ -890,6 +950,15 @@ const translate = (language) => {
 
     if (value) {
       element.setAttribute('alt', value);
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
+    const [attribute, key] = element.dataset.i18nAttr.split(':');
+    const value = key.split('.').reduce((group, part) => group?.[part], dictionary);
+
+    if (attribute && value) {
+      element.setAttribute(attribute, value);
     }
   });
 
