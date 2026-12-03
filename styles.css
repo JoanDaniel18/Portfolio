@@ -2243,8 +2243,8 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 4.6vw, 3.9rem);
-  line-height: 1.05;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  line-height: 1.1;
   margin: 0;
 }
 
@@ -2928,7 +2928,7 @@ a.meta-value:hover {
   }
 
   .hero h1 {
-    font-size: 2.2rem;
+    font-size: 1.7rem;
   }
 
   .hero-meta {
@@ -2961,5 +2961,204 @@ a.meta-value:hover {
 @media (prefers-reduced-motion: reduce) {
   .hero h1::after {
     animation: none;
+  }
+}
+
+/* ---------- Header CTA ---------- */
+.nav-links a.btn-ghost {
+  background: var(--accent);
+  color: #03130a;
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(57, 255, 136, 0.25);
+}
+
+.nav-links a.btn-ghost:hover {
+  background: #6dffab;
+}
+
+/* ---------- Mobile refinements ---------- */
+@media (max-width: 900px) {
+  .nav-links a:not(.btn) {
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+
+  .nav-links a:not(.btn)::before {
+    position: static;
+    opacity: 1;
+  }
+
+  .research-grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 2px 24px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2px;
+    scrollbar-width: none;
+  }
+
+  .research-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .research-card {
+    flex: 0 0 min(86%, 360px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 22px 0 36px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .section-header {
+    margin-bottom: 26px;
+  }
+
+  h2 {
+    font-size: 1.72rem;
+    line-height: 1.12;
+  }
+
+  .eyebrow[data-cmd]::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .tech-sphere {
+    height: 270px;
+    margin: 4px 0 -18px;
+  }
+
+  .sphere-label {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  .hero-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .portrait {
+    min-height: 100%;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .hero-card-body {
+    padding: 14px 14px 16px;
+  }
+
+  .pill-list li {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+
+  .hero-stats {
+    gap: 10px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .stat {
+    font-size: 0.9rem;
+  }
+
+  .paper-metric {
+    font-size: 1.6rem;
+  }
+
+  .solution,
+  .case,
+  .project-card,
+  .timeline-item,
+  .rate-panel,
+  .plan,
+  .cta-panel {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .case.window,
+  .timeline-item.window,
+  .rate-panel.window {
+    padding-top: 52px;
+  }
+
+  .timeline-list {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    padding-left: 16px;
+  }
+
+  .timeline-list li + li {
+    margin-top: 6px;
+  }
+
+  .timeline-meta {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .research-card img {
+    height: 220px;
+  }
+
+  .paper-cover {
+    min-height: 0;
+  }
+
+  .plan-price strong {
+    font-size: 2.3rem;
+  }
+
+  .cta-panel h2 {
+    font-size: 1.6rem;
+  }
+
+  .cta-actions,
+  .cta-actions .btn {
+    width: 100%;
+  }
+
+  .steps.window {
+    padding: 46px 16px 8px;
+  }
+
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .term-prompt {
+    font-size: 0.72rem;
+  }
+
+  .hero h1 {
+    font-size: 1.95rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    min-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 }
