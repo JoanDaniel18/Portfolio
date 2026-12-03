@@ -1345,7 +1345,7 @@ a.meta-value:hover {
 /* ---------- Engagement models & pricing ---------- */
 .modes {
   list-style: none;
-  margin: 0 0 28px;
+  margin: 0 0 40px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1366,39 +1366,73 @@ a.meta-value:hover {
   line-height: 1.5;
 }
 
-.pricing-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
+.pricing-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 22px;
 }
 
-.rates,
-.plans {
-  padding: 28px;
+.pricing-block-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.45rem;
+}
+
+.pricing-block-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.pricing-block-head--plans {
+  margin-top: 48px;
+}
+
+.pricing-unit {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rate-panel {
+  padding: 30px 32px;
   background: #fff;
   border: 1px solid rgba(26, 27, 31, 0.08);
   border-radius: var(--radius-lg);
+  box-shadow: 0 16px 40px rgba(26, 27, 31, 0.06);
 }
 
-.rates-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-bottom: 14px;
+.rate-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.rates-head h3 {
-  margin: 0;
-  font-size: 1.35rem;
+.rate-group {
+  padding: 0 28px;
+  border-left: 1px solid var(--line);
 }
 
-.rates-unit {
+.rate-group:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.rate-group:last-child {
+  padding-right: 0;
+}
+
+.rate-group-title {
+  margin: 0 0 6px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.72rem;
-  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
 }
 
 .rate-list {
@@ -1408,10 +1442,9 @@ a.meta-value:hover {
 }
 
 .rate-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 12px 0;
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1420,88 +1453,179 @@ a.meta-value:hover {
 }
 
 .rate-name {
-  flex: 1;
+  color: var(--muted);
+  font-size: 0.93rem;
 }
 
 .rate-price {
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 500;
-  font-size: 0.95rem;
-  white-space: nowrap;
+  font-family: "Fraunces", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.plan-list {
+.plans-grid {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
 .plan {
   position: relative;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-
-.plan--featured {
-  border: 2px solid var(--accent);
-  background: #fffaf7;
-}
-
-.plan-badge {
-  position: absolute;
-  top: -11px;
-  right: 18px;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
-}
-
-.plan-head {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+  flex-direction: column;
+  padding: 28px 26px;
+  background: #fff;
+  border: 1px solid rgba(26, 27, 31, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 40px rgba(26, 27, 31, 0.06);
 }
 
-.plan-head h4 {
-  margin: 0;
+.plan-label {
+  margin: 0 0 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.plan h4 {
+  margin: 0 0 16px;
   font-family: "Fraunces", serif;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
 .plan-price {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
 }
 
 .plan-price strong {
   font-family: "Fraunces", serif;
-  font-size: 1.6rem;
+  font-size: 2.6rem;
+  line-height: 1;
   color: var(--ink);
 }
 
-.plan-text {
-  margin: 4px 0 10px;
+.plan-from {
+  font-size: 0.85rem;
   color: var(--muted);
-  font-size: 0.9rem;
 }
 
-.plan ul {
-  margin: 0;
-  padding-left: 18px;
+.plan-text {
+  margin: 0 0 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.plan-features {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
   display: grid;
-  gap: 4px;
-  font-size: 0.9rem;
+  gap: 10px;
+  flex: 1;
+  align-content: start;
+  font-size: 0.93rem;
   line-height: 1.45;
 }
 
+.plan-features li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.plan-check {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  padding: 2px;
+  border-radius: 50%;
+  fill: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.plan-cta {
+  display: inline-flex;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.plan-cta:hover {
+  border-color: var(--accent);
+  background: #fffaf7;
+}
+
+.plan--featured {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #f8f3ee;
+  box-shadow: 0 30px 70px rgba(26, 27, 31, 0.25);
+}
+
+.plan--featured .plan-label {
+  color: #f0a27f;
+}
+
+.plan--featured .plan-price strong {
+  color: #fff;
+}
+
+.plan--featured .plan-from,
+.plan--featured .plan-text {
+  color: rgba(248, 243, 238, 0.7);
+}
+
+.plan--featured .plan-text {
+  border-bottom-color: rgba(248, 243, 238, 0.16);
+}
+
+.plan--featured .plan-check {
+  fill: #fff;
+  background: var(--accent);
+}
+
+.plan--featured .plan-cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.plan--featured .plan-cta:hover {
+  background: var(--accent-dark);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  box-shadow: 0 10px 24px rgba(194, 84, 43, 0.35);
+}
+
 .pricing-foot {
-  margin-top: 26px;
+  margin-top: 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1603,8 +1727,32 @@ a.meta-value:hover {
 
 @media (max-width: 1000px) {
   .solutions-grid,
-  .pricing-layout {
+  .rate-groups,
+  .plans-grid {
     grid-template-columns: 1fr;
+  }
+
+  .rate-group,
+  .rate-group:first-child,
+  .rate-group:last-child {
+    padding: 18px 0 0;
+    border-left: 0;
+  }
+
+  .rate-group + .rate-group {
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .rate-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .plans-grid {
+    max-width: 520px;
+    gap: 26px;
   }
 
   .solution {
@@ -1663,14 +1811,14 @@ a.meta-value:hover {
   }
 
   .case,
-  .rates,
-  .plans {
+  .rate-panel,
+  .plan {
     padding: 22px 18px;
   }
 
   .rate-list li {
-    flex-wrap: wrap;
-    gap: 2px 12px;
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .whatsapp-float {
