@@ -3324,3 +3324,19 @@ a.meta-value:hover {
     padding: 52px 18px 18px;
   }
 }
+
+.deployed-grid + .deployed-title--external {
+  margin-top: 40px;
+}
+
+.other-title.deployed-title--external::before {
+  content: "$ ls ~/externos ";
+}
+
+html[lang="en"] .other-title.deployed-title--external::before {
+  content: "$ ls ~/external ";
+}
+
+.deployed-title {
+  margin-bottom: 20px;
+}
