@@ -108,6 +108,11 @@ const translations = {
       cta: 'Cuéntame qué necesita tu empresa',
     },
     projects: {
+      screenshots: 'Capturas del sistema',
+      screenshotsNote: 'Nombres de personas ocultos por privacidad.',
+      chShot1: 'Mapa 3D interactivo de la bodega con la ubicación de los productos',
+      chShot2: 'Catálogo de estuches MagSafe con fotos y disponibilidad',
+      chShot3: 'Catálogo de fundas con su ubicación en la bodega, listo para compartir con el cliente',
       deployedTitle: 'Otros proyectos en producción',
       externalTitle: 'Proyectos externos',
       inProduction: 'En producción',
@@ -582,6 +587,11 @@ const translations = {
       cta: 'Tell me what your company needs',
     },
     projects: {
+      screenshots: 'System screenshots',
+      screenshotsNote: 'People\'s names hidden for privacy.',
+      chShot1: 'Interactive 3D warehouse map showing where products are stored',
+      chShot2: 'MagSafe case catalog with photos and availability',
+      chShot3: 'Case catalog with warehouse location, ready to share with customers',
       deployedTitle: 'Other projects in production',
       externalTitle: 'External projects',
       inProduction: 'In production',
