@@ -108,6 +108,8 @@ const translations = {
       cta: 'Cuéntame qué necesita tu empresa',
     },
     projects: {
+      mmShot1: 'Sitio web público con categorías, buscador de productos y carrito de compras',
+      mmShot2: 'Panel del ERP con sus módulos: bodega, inventario, punto de venta, pedidos, garantías y más',
       qrShot1: 'Reporte mensual con puntualidad, atrasos y registros por día',
       qrShot2: 'Control de almuerzos con crédito y exceso de tiempo por empleado',
       qrShot3: 'Detección de marcaciones hechas desde el celular de otra persona',
@@ -590,6 +592,8 @@ const translations = {
       cta: 'Tell me what your company needs',
     },
     projects: {
+      mmShot1: 'Public website with categories, product search, and shopping cart',
+      mmShot2: 'ERP dashboard with its modules: warehouse, inventory, point of sale, orders, warranties, and more',
       qrShot1: 'Monthly report with punctuality, late arrivals, and daily records',
       qrShot2: 'Lunch break control with time credit and overage per employee',
       qrShot3: 'Detection of check-ins made from another person\'s phone',
